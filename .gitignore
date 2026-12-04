@@ -1,6 +1,28 @@
-__pycache__/
-*.pyc
-.venv/
-venv/
+
+# Credenciais e configurações privadas
 .env
+.env.local
+.env.*.local
+config/Database.php
+config/database.py
+
+# Arquivos enviados pelos usuários
+/uploads/
+
+# Dependências
+/vendor/
+
+# Editor
 .vscode/
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
+
+# Arquivos temporários de teste
+config/teste_conexao.php
+dao/teste_usuario.php
+
+# Configurações administrativas (revisar antes de publicar)
+config/admin.php
+config/auth.php

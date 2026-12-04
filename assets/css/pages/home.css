@@ -1,0 +1,200 @@
+/* ========================================
+   HOME
+======================================== */
+
+.home-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 50px 35px;
+}
+
+/* Hero */
+
+.home-logo-destaque {
+    margin-bottom: 25px;
+}
+
+.home-logo-imagem {
+    display: block;
+
+    width: 320px;
+    max-width: 100%;
+
+    height: auto;
+}
+
+.home-hero {
+    margin-bottom: 40px;
+    padding: 60px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.home-hero-conteudo {
+    max-width: 760px;
+}
+
+.home-destaque {
+    color: var(--azul-nexus-700);
+    font-weight: 700;
+}
+
+.home-hero h1 {
+    margin: 10px 0 20px;
+    color: var(--azul-nexus-700);
+    font-size: 2.6rem;
+    line-height: 1.15;
+}
+
+.home-hero p {
+    margin-bottom: 30px;
+    color: #445566;
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+/* O estilo compartilhado de .botao-principal fica em components.css. */
+
+/* Seções */
+
+.home-secao {
+    margin: 40px 0;
+}
+
+.home-secao h2 {
+    margin-bottom: 8px;
+    color: var(--azul-nexus-700);
+}
+
+.home-subtitulo {
+    margin-bottom: 25px;
+    color: var(--texto-secundario);
+}
+
+/* Cards */
+
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.home-card {
+    display: block;
+    padding: 25px;
+    background-color: var(--superficie);
+    color: inherit;
+    text-decoration: none;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-card);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.home-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--azul-nexus-700);
+    box-shadow: var(--sombra-card);
+    color: inherit;
+    text-decoration: none;
+}
+
+.home-card-icone {
+    display: block;
+    margin-bottom: 15px;
+    color: var(--azul-nexus-700);
+    font-size: 1.8rem;
+}
+
+.home-card h3 {
+    margin: 0 0 10px;
+    color: var(--azul-nexus-700);
+}
+
+.home-card p {
+    color: var(--texto-secundario);
+    line-height: 1.5;
+}
+
+/* Área administrativa / organização */
+
+.home-organizacao {
+    padding: 30px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-card);
+}
+
+.home-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.home-acoes a {
+    padding: 9px 15px;
+    color: var(--azul-nexus-700);
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid var(--azul-nexus-700);
+    border-radius: 7px;
+}
+
+.home-acoes a:hover {
+    background-color: var(--azul-nexus-700);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+    .home-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .home-hero {
+        padding: 35px 25px;
+    }
+
+    .home-hero h1 {
+        font-size: 2rem;
+    }
+
+    .home-container {
+        padding: 30px 20px;
+    }
+}
+
+
+/* =========================================================
+   NEXUSMEDIA — REDESIGN VISUAL
+   Camada de acabamento; mantém seletores e comportamentos existentes.
+========================================================= */
+.home-container { max-width: 1480px; padding: 42px clamp(18px, 3vw, 42px); }
+.home-hero {
+    position: relative; overflow: hidden;
+    padding: clamp(34px, 6vw, 76px);
+    border: 1px solid #d9e9f8; border-radius: 22px;
+    background: linear-gradient(115deg, #ffffff 0%, #f4faff 62%, #e8f4ff 100%);
+    box-shadow: var(--sombra-card);
+}
+.home-hero::after {
+    content: ""; position: absolute; width: 310px; height: 310px; right: -95px; top: -125px;
+    border: 1px solid rgba(22,140,240,.13); border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(22,140,240,.035), 0 0 0 75px rgba(22,140,240,.025);
+    pointer-events: none;
+}
+.home-hero-conteudo { position: relative; z-index: 1; }
+.home-hero h1 { max-width: 760px; font-size: clamp(2.15rem, 4.4vw, 3.45rem); letter-spacing: -.045em; }
+.home-hero p { max-width: 680px; color: #526980; font-size: 1.08rem; }
+.home-destaque { color: var(--azul-nexus-600); }
+.home-secao { margin: 48px 0; }
+.home-cards { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; }
+.home-card { min-height: 190px; padding: 27px; border-radius: 17px; background: #fff; box-shadow: 0 5px 18px rgba(15,55,95,.04); }
+.home-card-icone { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: #edf6ff; color: var(--azul-nexus-600); font-size: 1.55rem; }
+.home-card h3 { margin-top: 17px; }
+.home-organizacao { padding: 28px; border-radius: 17px; box-shadow: var(--sombra-card); }
+@media (max-width: 900px) { .home-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .home-cards { grid-template-columns: 1fr; } .home-hero { border-radius: 16px; } }

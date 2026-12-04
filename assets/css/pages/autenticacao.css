@@ -1,0 +1,523 @@
+/* ========================================
+   LOGIN
+======================================== */
+
+.pagina-login,
+.pagina-cadastro {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--fundo-azul);
+}
+
+.login-container,
+.cadastro-container {
+    min-height: 100vh;
+    display: grid;
+}
+
+.login-container {
+    grid-template-columns: 1.1fr 1fr;
+}
+
+.cadastro-container {
+    grid-template-columns: 1.05fr 1fr;
+}
+
+/* Apresentação lateral */
+
+.login-apresentacao,
+.cadastro-apresentacao {
+    display: flex;
+    flex-direction: column;
+    padding: 55px;
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        var(--azul-nexus-700),
+        var(--texto-principal)
+    );
+}
+
+.login-logo,
+.cadastro-logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.login-logo:hover,
+.cadastro-logo:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.login-logo span,
+.cadastro-logo span {
+    margin-right: 5px;
+}
+
+.login-apresentacao-conteudo,
+.cadastro-apresentacao-conteudo {
+    max-width: 620px;
+    margin: auto 0;
+}
+
+.login-destaque,
+.cadastro-destaque {
+    display: inline-block;
+    padding: 7px 13px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.login-apresentacao h1,
+.cadastro-apresentacao h1 {
+    margin: 20px 0;
+    color: #ffffff;
+    font-size: 3rem;
+    line-height: 1.1;
+}
+
+.login-apresentacao p,
+.cadastro-apresentacao p {
+    max-width: 560px;
+    color: #e3effa;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* Área do formulário */
+
+.login-area,
+.cadastro-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-card,
+.cadastro-card {
+    width: 100%;
+    padding: 35px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(7, 87, 160, 0.09);
+}
+
+.login-card {
+    max-width: 430px;
+}
+
+.cadastro-card {
+    max-width: 480px;
+}
+
+.login-card-cabecalho,
+.cadastro-card-cabecalho {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.login-card-icone,
+.cadastro-card-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 12px;
+    background-color: var(--fundo-azul);
+    color: var(--azul-nexus-700);
+    border-radius: 50%;
+}
+
+.login-card-icone {
+    font-size: 1.2rem;
+}
+
+.cadastro-card-icone {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.login-card-cabecalho h2,
+.cadastro-card-cabecalho h2 {
+    margin: 0 0 7px;
+    color: var(--texto-principal);
+}
+
+.login-card-cabecalho p,
+.cadastro-card-cabecalho p {
+    margin: 0;
+    color: var(--texto-secundario);
+    line-height: 1.5;
+}
+
+/* Formulários */
+
+.login-form,
+.cadastro-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form {
+    gap: 18px;
+}
+
+.cadastro-form {
+    gap: 17px;
+}
+
+.login-campo,
+.cadastro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.login-campo label,
+.cadastro-campo label {
+    color: #32485f;
+    font-weight: 600;
+}
+
+.login-campo input,
+.cadastro-campo input,
+.cadastro-campo select {
+    width: 100%;
+    padding: 12px 13px;
+    background-color: var(--superficie);
+    border: 1px solid #cbd9e7;
+    border-radius: 8px;
+}
+
+.login-campo input:focus,
+.cadastro-campo input:focus,
+.cadastro-campo select:focus {
+    outline: none;
+    border-color: var(--azul-nexus-700);
+    box-shadow: 0 0 0 3px rgba(7, 87, 160, 0.08);
+}
+
+/* Botões */
+
+.login-botao,
+.cadastro-botao {
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px 16px;
+    background-color: var(--azul-nexus-700);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--raio-botao);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-botao:hover,
+.cadastro-botao:hover {
+    background-color: var(--azul-nexus-800);
+}
+
+/* Mensagens */
+
+.login-erro,
+.cadastro-erro,
+.cadastro-sucesso {
+    margin-bottom: 20px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.login-erro,
+.cadastro-erro {
+    background-color: #fff0ef;
+    color: #a32117;
+    border: 1px solid #efc3bf;
+}
+
+.cadastro-sucesso {
+    background-color: #edf8f0;
+    color: var(--sucesso);
+    border: 1px solid #bddfc5;
+}
+
+/* Login -> Cadastro */
+
+.login-cadastro {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borda);
+    text-align: center;
+}
+
+.login-cadastro p {
+    margin: 0 0 12px;
+    color: var(--texto-secundario);
+}
+
+.login-cadastro-botao {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: var(--fundo-azul);
+    color: var(--azul-nexus-700);
+    border: 1px solid var(--azul-nexus-700);
+    border-radius: var(--raio-botao);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.login-cadastro-botao:hover {
+    background-color: var(--azul-nexus-700);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Links */
+
+.login-voltar {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.login-voltar a,
+.cadastro-links a {
+    color: var(--azul-nexus-700);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-voltar a:hover,
+.cadastro-links a:hover {
+    text-decoration: underline;
+}
+
+.cadastro-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.cadastro-links a {
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   MOSTRAR / OCULTAR SENHA
+======================================== */
+
+.campo-senha {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+}
+
+.campo-senha input {
+    flex: 1;
+    min-width: 0;
+    padding-right: 90px;
+}
+
+.campo-senha .botao-mostrar-senha {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: auto;
+    margin: 0;
+    padding: 6px 10px;
+    background-color: transparent;
+    color: var(--azul-nexus-700);
+    border: none;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.campo-senha .botao-mostrar-senha:hover {
+    background-color: var(--fundo-azul);
+}
+
+.campo-senha .botao-mostrar-senha:focus {
+    outline: 2px solid var(--azul-nexus-500);
+    outline-offset: 1px;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 850px) {
+    .login-container,
+    .cadastro-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-apresentacao,
+    .cadastro-apresentacao {
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .login-apresentacao-conteudo,
+    .cadastro-apresentacao-conteudo {
+        margin-top: 50px;
+    }
+
+    .login-apresentacao h1,
+    .cadastro-apresentacao h1 {
+        font-size: 2.2rem;
+    }
+
+    .login-area,
+    .cadastro-area {
+        padding: 35px 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .login-card,
+    .cadastro-card {
+        padding: 25px 20px;
+    }
+
+    .login-apresentacao h1,
+    .cadastro-apresentacao h1 {
+        font-size: 1.9rem;
+    }
+
+    .cadastro-links {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* =========================================================
+   NEXUSMEDIA — REDESIGN VISUAL
+   Camada de acabamento; mantém seletores e comportamentos existentes.
+========================================================= */
+.login-container, .cadastro-container { min-height: calc(100vh - 76px); }
+.login-card, .cadastro-card {
+    border: 1px solid #dce8f4; border-radius: 21px;
+    box-shadow: 0 18px 48px rgba(10,52,98,.12);
+}
+.login-card-cabecalho, .cadastro-card-cabecalho { margin-bottom: 25px; }
+.login-card-icone, .cadastro-card-icone {
+    border-radius: 16px; background: #edf6ff; color: var(--azul-nexus-600);
+}
+.login-botao, .cadastro-botao { min-height: 46px; border-radius: 11px; font-weight: 700; }
+.login-campo, .cadastro-campo { gap: 8px; }
+.login-campo input, .cadastro-campo input { border-radius: 10px; }
+.login-apresentacao, .cadastro-apresentacao {
+    background: linear-gradient(145deg,#082f70 0%,#0757a0 55%,#168cf0 100%);
+}
+
+/* ========================================
+   MASCOTE DA NEXUS
+======================================== */
+
+.nexus-mascote-container {
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.nexus-mascote {
+    display: block;
+
+    width: 200px;
+    max-width: 100%;
+
+    height: auto;
+
+    animation:
+        flutuar 3s ease-in-out infinite;
+}
+
+.nexus-balao {
+    position: absolute;
+
+    top: 20px;
+    left: 180px;
+
+    max-width: 260px;
+
+    padding: 14px 18px;
+
+    background-color: #ffffff;
+
+    color: var(--texto-principal);
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.12);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.nexus-balao::after {
+    content: "";
+
+    position: absolute;
+
+    left: -12px;
+    top: 28px;
+
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+
+    border-right: 12px solid #ffffff;
+}
+
+@keyframes flutuar {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+
+@media (max-width: 850px) {
+
+    .nexus-mascote-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nexus-balao {
+        position: static;
+
+        margin-top: 15px;
+
+        max-width: 100%;
+    }
+
+    .nexus-balao::after {
+        display: none;
+    }
+
+}

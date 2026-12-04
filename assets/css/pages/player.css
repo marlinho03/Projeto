@@ -1,0 +1,496 @@
+/* ========================================
+   PLAYER / VISUALIZAÇÃO DE VÍDEO
+======================================== */
+
+.video-visualizacao-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.video-visualizacao-cabecalho h1 {
+    margin: 0 0 8px;
+    color: var(--azul-nexus-700);
+}
+
+.video-visualizacao-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.favorito-form {
+    display: flex;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.favorito-form button {
+    margin: 0;
+    padding: 9px 17px;
+    background-color: var(--superficie);
+    color: var(--azul-nexus-700);
+    border: 1px solid var(--azul-nexus-700);
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.favorito-form button:hover {
+    background-color: var(--azul-nexus-700);
+    color: #fff;
+}
+
+/* ========================================
+   PLAYER + ANOTAÇÕES
+======================================== */
+
+.ambiente-video {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(310px, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin: 30px 0;
+}
+
+.area-video { min-width: 0; }
+
+.video-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(7, 87, 160, 0.12);
+}
+
+.video-player iframe,
+.video-player video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ========================================
+   PAINEL DE ANOTAÇÕES
+======================================== */
+
+.anotacoes {
+    padding: 22px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(7, 87, 160, 0.07);
+}
+
+.anotacoes h2 {
+    margin: 0 0 20px;
+    color: var(--azul-nexus-700);
+    font-size: 1.35rem;
+}
+
+.anotacoes form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.anotacoes label {
+    color: #32485f;
+    font-weight: 600;
+}
+
+.anotacoes input,
+.anotacoes textarea {
+    width: 100%;
+    padding: 11px 12px;
+    background-color: var(--superficie);
+    border: 1px solid #cbd9e7;
+    border-radius: 8px;
+}
+
+.anotacoes input:focus,
+.anotacoes textarea:focus {
+    outline: none;
+    border-color: var(--azul-nexus-700);
+}
+
+.anotacoes textarea {
+    min-height: 155px;
+    resize: vertical;
+}
+
+.anotacoes button {
+    margin-top: 8px;
+    padding: 11px 16px;
+    background-color: var(--azul-nexus-700);
+    color: #fff;
+    border-radius: var(--raio-botao);
+    font-weight: 600;
+}
+
+.anotacoes button:hover { background-color: var(--azul-nexus-800); }
+
+/* ========================================
+   DESCRIÇÃO
+======================================== */
+
+.video-descricao {
+    margin: 28px 0;
+    padding: 22px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-card);
+}
+
+.video-descricao h2 {
+    margin-top: 0;
+    color: var(--azul-nexus-700);
+}
+
+.video-descricao p {
+    margin-bottom: 0;
+    color: #4f6173;
+    line-height: 1.65;
+}
+
+/* ========================================
+   ANOTAÇÕES SALVAS
+======================================== */
+
+.lista-anotacoes { margin-top: 35px; }
+
+.lista-anotacoes > h2 {
+    margin-bottom: 20px;
+    color: var(--azul-nexus-700);
+}
+
+.anotacao-item {
+    margin-bottom: 15px;
+    padding: 20px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--azul-nexus-700);
+    border-radius: 10px;
+}
+
+.anotacao-item h4 {
+    margin: 0 0 10px;
+    color: var(--texto-principal);
+    font-size: 1.05rem;
+}
+
+.anotacao-item p {
+    color: #4f6173;
+    line-height: 1.6;
+}
+
+.anotacao-item small {
+    display: block;
+    margin-top: 15px;
+    color: var(--texto-suave);
+}
+
+.acoes-anotacao {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.acoes-anotacao form {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.acoes-anotacao button {
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 7px;
+}
+
+.acoes-anotacao form:first-child button {
+    background-color: var(--fundo-azul);
+    color: var(--azul-nexus-700);
+}
+
+.acoes-anotacao form:first-child button:hover { background-color: #d5eafe; }
+
+.acoes-anotacao form:last-child button {
+    background-color: var(--erro);
+    color: #fff;
+}
+
+.acoes-anotacao form:last-child button:hover { background-color: #8f1c13; }
+
+/* ========================================
+   TIMESTAMP NAS ANOTAÇÕES
+======================================== */
+
+.timestamp-link {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.timestamp-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* ========================================
+   ADICIONAR À PLAYLIST NO PLAYER
+======================================== */
+
+.adicionar-playlist {
+    margin: 20px 0;
+    padding: 18px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-card);
+}
+
+.adicionar-playlist-cabecalho { margin-bottom: 14px; }
+
+.adicionar-playlist h3 {
+    margin: 0 0 5px;
+    color: var(--texto-principal);
+}
+
+.adicionar-playlist-cabecalho p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+.adicionar-playlist form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.adicionar-playlist select {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    background-color: var(--superficie);
+    color: var(--texto-principal);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-botao);
+}
+
+.adicionar-playlist button {
+    width: auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.mensagem-playlist {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background-color: #edf8f0;
+    color: var(--sucesso);
+    border: 1px solid #bddfc5;
+    border-radius: 8px;
+}
+
+.playlist-sem-listas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.playlist-sem-listas p {
+    margin: 0;
+    color: var(--texto-secundario);
+}
+
+.adicionar-playlist-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--azul-nexus-700);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.adicionar-playlist-link:hover { text-decoration: underline; }
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 950px) {
+    .ambiente-video { grid-template-columns: 1fr; }
+    .video-visualizacao-cabecalho { align-items: flex-start; flex-direction: column; }
+    .favorito-form { justify-content: flex-start; }
+}
+
+@media (max-width: 600px) {
+    .video-player { border-radius: 8px; }
+    .anotacoes,
+    .video-descricao { padding: 17px; }
+    .acoes-anotacao { flex-wrap: wrap; }
+    .adicionar-playlist form { flex-direction: column; align-items: stretch; }
+    .adicionar-playlist button { width: 100%; }
+}
+
+
+/* =========================================================
+   NEXUSMEDIA — REDESIGN VISUAL
+   Camada de acabamento; mantém seletores e comportamentos existentes.
+========================================================= */
+.video-visualizacao-cabecalho { align-items: center; margin-bottom: 24px; }
+.video-visualizacao-cabecalho h1 { font-size: clamp(1.55rem,2.5vw,2.15rem); }
+.video-visualizacao-meta { gap: 9px 16px; }
+.ambiente-video { grid-template-columns: minmax(0, 1.9fr) minmax(320px, .9fr); gap: 22px; margin: 24px 0 30px; }
+.video-player { border-radius: 17px; box-shadow: 0 12px 30px rgba(5,25,50,.18); }
+.anotacoes {
+    position: sticky; top: 98px; padding: 22px;
+    border: 1px solid #d9e7f4; border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(15,55,95,.07);
+}
+.anotacoes h2 { display: flex; align-items: center; gap: 9px; font-size: 1.25rem; }
+.anotacoes h2::before {
+    content: ""; width: 5px; height: 22px; border-radius: 8px;
+    background: linear-gradient(var(--azul-nexus-500),var(--azul-nexus-700));
+}
+.anotacoes textarea { min-height: 135px; }
+.anotacoes button { min-height: 43px; border-radius: 10px; box-shadow: 0 4px 12px rgba(7,87,160,.15); }
+.video-descricao { padding: 25px; border-radius: 16px; box-shadow: 0 5px 18px rgba(15,55,95,.04); }
+.lista-anotacoes { margin-top: 38px; }
+.lista-anotacoes > h2 { margin-bottom: 18px; }
+.anotacao-item {
+    position: relative; padding: 20px 22px 20px 24px;
+    border: 1px solid var(--borda); border-left: 4px solid var(--azul-nexus-500);
+    border-radius: 13px; box-shadow: 0 4px 14px rgba(15,55,95,.035);
+}
+.anotacao-item h4 { font-size: 1.05rem; }
+.timestamp-link {
+    padding: 5px 10px; border-radius: 7px;
+    background: #edf6ff; color: var(--azul-nexus-700);
+    font-variant-numeric: tabular-nums; font-size: .88rem;
+}
+.timestamp-link:hover { background: #dceeff; text-decoration: none; }
+.adicionar-playlist { padding: 21px; border-radius: 15px; box-shadow: 0 5px 18px rgba(15,55,95,.04); }
+.adicionar-playlist h3 { font-size: 1.08rem; }
+@media (max-width: 950px) {
+    .ambiente-video { grid-template-columns: 1fr; }
+    .anotacoes { position: static; }
+}
+@media (min-width: 951px) {
+    .anotacoes { max-height: min(690px, calc(100vh - 120px)); overflow-y: auto; }
+}
+
+/* ========================================
+   VÍDEOS RELACIONADOS
+======================================== */
+
+.videos-relacionados {
+    margin: 35px 0;
+}
+
+.videos-relacionados h2 {
+    margin-bottom: 20px;
+}
+
+.grade-videos-relacionados {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+.video-relacionado-card {
+    overflow: hidden;
+
+    background-color:
+        var(--superficie);
+
+    border:
+        1px solid
+        var(--borda);
+
+    border-radius:
+        var(--raio-card);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.video-relacionado-card:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        var(--sombra-card);
+}
+
+.video-relacionado-conteudo {
+    padding: 15px;
+}
+
+.video-relacionado-conteudo h3 {
+    margin: 0 0 8px;
+
+    color:
+        var(--texto-principal);
+
+    font-size: 1rem;
+}
+
+.video-relacionado-conteudo p {
+    margin-bottom: 12px;
+
+    color:
+        var(--texto-suave);
+}
+
+@media (max-width: 900px) {
+
+    .grade-videos-relacionados {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .grade-videos-relacionados {
+        grid-template-columns: 1fr;
+    }
+
+}

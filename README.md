@@ -1,200 +1,310 @@
 ========================================
-            VIDEOVAULT
-       README DO PROJETO
+              NEXUSMEDIA
+        README DO PROJETO - v2
 ========================================
 
 1. SOBRE O PROJETO
 ------------------
-O VideoVault é um aplicativo desktop desenvolvido para gerenciar uma
-biblioteca de vídeos.
+O NexusMedia é uma plataforma web para descoberta, organização e consumo
+de conteúdos multimídia, com um ambiente de estudo no qual usuários
+autenticados podem criar e organizar anotações relacionadas aos vídeos.
 
-A proposta é permitir que o usuário organize vídeos em categorias e
-playlists, pesquise conteúdos e utilize controles básicos de reprodução.
+O projeto evoluiu da proposta inicial de gerenciamento de biblioteca de
+vídeos para uma solução que também busca integrar o consumo de conteúdo
+com apoio ao estudo.
 
-O projeto foi desenvolvido como parte do Projeto Integrador do curso
-técnico do Senac.
+Projeto desenvolvido como parte do Projeto Integrador do curso técnico
+do Senac.
 
 
 2. OBJETIVO
 -----------
-Criar uma aplicação que centralize o gerenciamento de uma biblioteca
-de vídeos, facilitando a organização, localização e reprodução.
+Desenvolver um sistema web para organização, descoberta e consumo de
+conteúdos multimídia, oferecendo aos usuários autenticados um ambiente
+integrado para criação e gerenciamento de anotações relacionadas aos
+vídeos.
 
 
 3. PRINCIPAIS FUNCIONALIDADES
 -----------------------------
-- Visualização da biblioteca de vídeos
-- Pesquisa de vídeos pelo nome
-- Organização por categorias
-- Criação de playlists
-- Associação de vídeos às playlists
-- Interface gráfica
-- Controles básicos de reprodução
-- Armazenamento das informações em banco de dados
+NÚCLEO:
+- Cadastro de usuários
+- Login e autenticação
+- Área pública de conteúdos
+- Cadastro e gerenciamento de vídeos
+- Categorias
+- Tipos de conteúdo
+- Pesquisa e filtros
+- Página de visualização/reprodução
+
+DIFERENCIAL:
+- Ambiente de estudo
+- Anotações pessoais
+- Anotações vinculadas aos vídeos
+- Anotações vinculadas ao usuário
+- Criar, editar e excluir anotações
+
+EVOLUÇÕES:
+- Vídeos externos incorporados, quando permitidos pela fonte
+- Favoritos
+- Playlists
+- Histórico e progresso
+- Informações específicas por tipo de conteúdo
 
 
-4. TECNOLOGIAS UTILIZADAS
--------------------------
-- Python
-- Tkinter
-- MySQL / MariaDB
-- XAMPP
-- mysql-connector-python
-- Visual Studio Code
+4. VISÃO DO PRODUTO
+-------------------
+O NexusMedia busca unir duas necessidades:
 
-Arquitetura:
+1. Encontrar, organizar e consumir vídeos.
+2. Registrar informações pessoais durante o estudo desses conteúdos.
+
+O usuário poderá assistir a um vídeo e manter suas próprias anotações
+associadas ao material.
+
+Uma mesma mídia poderá ser utilizada por diferentes usuários, cada um
+mantendo suas próprias anotações.
+
+
+5. PERFIS DE ACESSO
+-------------------
+USUÁRIO:
+- Criar conta
+- Fazer login
+- Consultar conteúdos
+- Pesquisar e filtrar vídeos
+- Assistir aos conteúdos disponíveis
+- Criar e gerenciar suas próprias anotações
+
+ADMINISTRADOR:
+- Gerenciar usuários
+- Gerenciar vídeos
+- Gerenciar categorias
+- Gerenciar tipos de conteúdo
+
+A interface pública não deverá utilizar o menu administrativo como
+navegação principal.
+
+
+6. VÍDEOS
+---------
+A estrutura atual trabalha com vídeos cadastrados no banco.
+
+A evolução poderá permitir diferentes fontes:
+
+- LOCAL: arquivo disponível no ambiente da aplicação
+- EXTERNO: conteúdo incorporado de uma fonte que permita esse recurso
+
+A aplicação não terá como objetivo baixar vídeos de serviços externos.
+A utilização de conteúdo externo deverá respeitar as condições e
+permissões da respectiva fonte.
+
+
+7. ANOTAÇÕES
+------------
+As anotações representam o principal diferencial da proposta.
+
+Estrutura conceitual inicial:
+
+- id_anotacao
+- id_usuario
+- id_video
+- titulo
+- conteudo
+- data_criacao
+- data_atualizacao
+
+Relacionamentos:
+
+USUARIO 1:N ANOTACAO
+VIDEO   1:N ANOTACAO
+
+O usuário autenticado será identificado pela sessão. O sistema não deverá
+permitir que o usuário escolha manualmente o id_usuario da anotação.
+
+
+8. ARQUITETURA
+--------------
+O projeto utiliza:
+
 - MVC (Model-View-Controller)
 - DAO (Data Access Object)
 
-
-5. ESTRUTURA DO PROJETO
------------------------
-videovault/
-|
-+-- main.py
-|
-+-- config/
-|   +-- database.py
-|
-+-- models/
-|   +-- video.py
-|
-+-- dao/
-|   +-- video_dao.py
-|
-+-- controllers/
-|   +-- video_controller.py
-|
-+-- views/
-    +-- main_view.py
-
-
-6. RESPONSABILIDADE DAS CAMADAS
--------------------------------
-MODEL
-Representa os dados utilizados pelo sistema.
+Fluxo:
 
 VIEW
-Responsável pela interface gráfica utilizando Tkinter.
-
+  |
+  v
 CONTROLLER
-Coordena as ações do usuário e a comunicação entre interface e dados.
-
+  |
+  v
 DAO
-Responsável pelo acesso ao banco de dados e pelas consultas SQL.
+  |
+  v
+MYSQL / MARIADB
 
-CONFIG
-Contém a configuração de conexão com o banco de dados.
-
-MAIN
-Ponto de entrada da aplicação.
+Os Models representam as entidades utilizadas pelos módulos.
 
 
-7. BANCO DE DADOS
------------------
-Nome do banco:
-videovault
-
-Tabelas:
-- categoria
-- video
-- playlist
-- playlist_video
-
-Relacionamentos:
-- Um vídeo pode pertencer a uma categoria.
-- Uma playlist pode possuir vários vídeos.
-- Um vídeo pode estar em várias playlists.
-- playlist_video faz o relacionamento entre playlists e vídeos.
+9. TECNOLOGIAS
+--------------
+- PHP
+- HTML
+- CSS
+- JavaScript
+- MySQL / MariaDB
+- XAMPP
+- Visual Studio Code
+- Git
+- GitHub
 
 
-8. CATEGORIAS CADASTRADAS
--------------------------
-1 - Gameplay
-2 - Filmes
-3 - Séries
-4 - Tutoriais
-5 - Outros
+10. ESTRUTURA ATUAL
+-------------------
+nexusmedia/
+|
++-- assets/
+|   +-- css/
+|   +-- js/
+|
++-- config/
+|   +-- Database.php
+|
++-- controller/
+|
++-- dao/
+|
++-- model/
+|
++-- view/
+|   +-- categoria/
+|   +-- tipo_conteudo/
+|   +-- usuario/
+|   +-- video/
+|   +-- template/
+|
++-- index.php
 
 
-9. REQUISITOS
--------------
-- Python instalado
-- XAMPP instalado
-- MySQL/MariaDB funcionando
-- Banco de dados "videovault" criado
-- mysql-connector-python instalado
+11. CONFIGURAÇÃO LOCAL
+----------------------
+Ambiente:
+- XAMPP
+- Apache
+- MySQL/MariaDB
 
-
-10. INSTALAÇÃO DA BIBLIOTECA
-----------------------------
-No terminal do VS Code:
-
-python -m pip install mysql-connector-python
-
-
-11. COMO EXECUTAR
------------------
-1. Abra o XAMPP.
-2. Inicie o MySQL.
-3. Abra a pasta do projeto no VS Code.
-4. Abra o terminal.
-5. Execute:
-
-python main.py
-
-A interface do VideoVault será aberta.
-
-
-12. CONFIGURAÇÃO DO BANCO
--------------------------
 Host: localhost
 Usuário: root
 Senha: vazia
-Banco: videovault
+Banco: nexusmedia
 
-Essas configurações estão em:
+Arquivo de conexão:
+config/Database.php
 
-config/database.py
+Diretório:
+C:\xampp\htdocs\nexusmedia
 
-
-13. OBSERVAÇÃO SOBRE A REPRODUÇÃO
-----------------------------------
-A versão atual possui a interface e os controles básicos do player
-como protótipo.
-
-Os vídeos cadastrados no banco são dados de teste. A reprodução real
-de arquivos de vídeo poderá ser integrada posteriormente utilizando
-um backend apropriado para decodificação e reprodução.
+Acesso:
+http://localhost/nexusmedia/
 
 
-14. ESTADO ATUAL DO PROJETO
----------------------------
-[OK] Banco de dados criado
-[OK] Tabelas e relacionamentos
-[OK] Dados de teste
-[OK] Interface gráfica
-[OK] Pesquisa de vídeos
-[OK] Integração Python + MySQL
+12. ESTADO ATUAL
+----------------
+[OK] Nome NexusMedia
+[OK] Banco nexusmedia
 [OK] Estrutura MVC + DAO
-[OK] Categorias
-[OK] Playlists no banco de dados
+[OK] CRUD de categorias
+[OK] CRUD de tipos de conteúdo
+[OK] CRUD de usuários
+[OK] CRUD de vídeos
+[OK] Seleção de categoria/tipo/usuário no cadastro de vídeos
+[OK] Header e footer iniciais
+[OK] CSS visual inicial
 
-Possíveis evoluções:
-- Carregamento dinâmico das categorias
-- Gerenciamento de playlists pela interface
-- Cadastro e remoção de vídeos
-- Reprodução real de vídeos
-- Histórico de reprodução
-- Sistema de favoritos
-- Melhorias na interface
+[PRÓXIMO] Cadastro e login
+[PRÓXIMO] Sessão e autenticação
+[PRÓXIMO] Separação entre área pública e administrativa
+[PRÓXIMO] Página pública de vídeos
+[PRÓXIMO] Reprodução
+[PRÓXIMO] Ambiente de anotações
 
 
-15. AUTOR
----------
-Projeto desenvolvido para fins acadêmicos como parte do Projeto
-Integrador do curso técnico do Senac.
+13. ROADMAP
+-----------
+FASE 1 - FUNDAÇÃO
+- Banco de dados
+- MVC + DAO
+- CRUDs básicos
+
+FASE 2 - AUTENTICAÇÃO
+- Cadastro
+- Login
+- Sessão
+- Controle de acesso
+
+FASE 3 - ÁREA PÚBLICA
+- Home
+- Catálogo
+- Categorias
+- Pesquisa
+- Filtros
+
+FASE 4 - CONTEÚDO
+- Página do vídeo
+- Player
+- Vídeos locais
+- Avaliação técnica de fontes externas
+
+FASE 5 - DIFERENCIAL
+- Ambiente de estudo
+- Criar anotação
+- Editar anotação
+- Excluir anotação
+- Vincular anotação ao usuário e ao vídeo
+
+FASE 6 - EVOLUÇÕES
+- Favoritos
+- Playlists
+- Histórico
+- Progresso
+- Informações específicas de mídia
+
+FASE 7 - FINALIZAÇÃO
+- Testes completos
+- Segurança
+- Responsividade
+- Melhorias de interface
+- Documentação final
+- Apresentação
+
+
+14. ESCOPO FORA DA VERSÃO ATUAL
+-------------------------------
+O mapa mental não faz parte do escopo atual.
+
+Ele poderá ser avaliado como evolução futura, caso haja tempo e necessidade.
+
+
+15. CONTROLE DE VERSÃO
+----------------------
+O projeto utiliza Git e GitHub.
+
+O histórico existente deverá ser preservado. As mudanças da nova proposta
+devem ser registradas em commits separados e descritivos.
+
+
+16. OBSERVAÇÃO SOBRE O DESENVOLVIMENTO
+---------------------------------------
+O NexusMedia ainda está em desenvolvimento.
+
+A prioridade é construir e testar as funcionalidades principais antes
+do refinamento visual final.
+
+Novos recursos deverão ser incorporados de forma incremental, evitando
+alterações antecipadas no banco de dados ou na arquitetura sem requisito
+definido.
+
 
 ========================================
-              VideoVault
+              NEXUSMEDIA
 ========================================
